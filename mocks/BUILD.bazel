@@ -5,6 +5,7 @@ go_library(
     srcs = [
         "AuthServiceClient.go",
         "InputsClient.go",
+        "InputsServer.go",
         "UsersClient.go",
     ],
     importpath = "github.com/input-stream/cli/mocks",

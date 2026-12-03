@@ -21,6 +21,7 @@ mocks:
 	mockery --output mocks --dir=build/stack/auth/v1beta1 --name=AuthServiceClient 
 	mockery --output mocks --dir=build/stack/inputstream/v1beta1 --name=UsersClient 
 	mockery --output mocks --dir=build/stack/inputstream/v1beta1 --name=InputsClient 
+	mockery --output mocks --dir=build/stack/inputstream/v1beta1 --name=InputsServer
 
 .PHONY: tidy
 tidy:

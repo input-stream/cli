@@ -25,6 +25,8 @@ const (
 	defaultApiPort = "443"
 )
 
+var localGrpcConn *grpc.ClientConn
+
 type Config struct {
 	// conn is the client connection, if it has been initialized.
 	conn *grpc.ClientConn
@@ -43,6 +45,9 @@ type Config struct {
 }
 
 func (c *Config) createGrpcConnection() (*grpc.ClientConn, error) {
+	if localGrpcConn != nil {
+		return localGrpcConn, nil
+	}
 	if c.conn != nil {
 		return c.conn, nil
 	}
@@ -102,6 +107,12 @@ func (c *Config) GetClientCallContext(timeout time.Duration) (context.Context, c
 
 func (c *Config) Write() error {
 	return viper.WriteConfig()
+}
+
+// SetLocalGRPCClientConn assigns the package global client connection.
+// This is primarily used for testing.
+func SetLocalGRPCClientConn(conn *grpc.ClientConn) {
+	localGrpcConn = conn
 }
 
 func GetConfig(cmd *cobra.Command) *Config {
